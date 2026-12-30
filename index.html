@@ -777,10 +777,10 @@ const SUPABASE_KEY = 'sb_publishable_eAl3vSlnB14bv5gUazVn6A_mh3JoB4K';
 
 // Supabase REST API helper
 /* ============================================================ AUTH (2026-12-30)
-   ล็อกอินด้วยบัญชี Supabase Auth ของโปรเจกต์ (อีเมล+รหัสผ่าน) · ยังไม่บังคับ (REQUIRE_LOGIN=false) แอปทำงานแบบเดิมได้
+   ล็อกอินด้วยบัญชี Supabase Auth ของโปรเจกต์ (อีเมล+รหัสผ่าน) · บังคับล็อกอิน (REQUIRE_LOGIN=true) ไม่ล็อกอินจะเห็นกล่องล็อกอินปิดไม่ได้
    - มี session ที่ยังไม่หมดอายุ → ทุกคำขอไป Supabase ใช้ access_token ของผู้ใช้ · ไม่มี/หมดอายุ → ใช้คีย์สาธารณะเหมือนเดิม
    - เก็บ session ใน localStorage ของหน้านี้ (คนละโดเมนต้องล็อกอินแยกกัน) · refresh อัตโนมัติ */
-const REQUIRE_LOGIN = false;   // true = บังคับล็อกอินก่อนใช้งาน (เปิดหลังปรับนโยบาย RLS แล้ว)
+const REQUIRE_LOGIN = true;   // true = บังคับล็อกอินก่อนใช้งาน (เปิดใช้ 2026-12-30 ก่อนปิดนโยบาย RLS ที่เหลือ) · false = ใช้แบบไม่ล็อกอินได้
 const sbAuth = {
   KEY: 'sm_auth_v1', sess: null, _p: null,
   load() { try { this.sess = JSON.parse(localStorage.getItem(this.KEY) || 'null'); } catch(e) { this.sess = null; } },
