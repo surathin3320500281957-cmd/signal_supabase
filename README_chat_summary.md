@@ -18,6 +18,7 @@
 ข้อมูลตั้งต้น ณ 2026-12-31: `stock_signals` 20,316 แถว, 2026-06-03 → 2026-12-31, 46 หุ้นที่ติดตาม
 
 ### การอัปเดต
+- **กดเอง (เจ้าของเท่านั้น):** แท็บ Snapshot → ปุ่ม ⚙️ อัปเดตตารางสรุปแชต เรียก `refresh_summary_now()` (ตรวจ `is_owner()`, กันรันซ้อนด้วย advisory lock, timeout 120 วินาที) · ยังไม่มีปุ่มที่หน้า back (ไม่มีไฟล์ `index_backend.html`)
 - **อัตโนมัติ:** pg_cron งาน `refresh-summary` รัน `select public.refresh_summary(current_date - 10);` ทุก 6 ชม. (UTC `30 */6 * * *` = ไทย 01:30, 07:30, 13:30, 19:30) ตรวจประวัติ: `select start_time,status,return_message from cron.job_run_details where jobid=1 order by start_time desc limit 5;`
 - **มือ:** รันคำสั่งเดียวกันใน SQL Editor เมื่ออยากให้ทันที
 - ฟังก์ชัน `refresh_*` ถอนสิทธิ์ผู้ใช้ทั่วไปแล้ว (เหลือ postgres/service_role); ตัวตรวจ `current_user` ในฟังก์ชัน security definer ใช้ไม่ได้ผล จึงใช้การถอนสิทธิ์แทน
