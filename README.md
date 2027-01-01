@@ -1230,7 +1230,7 @@ ALTER TABLE condiv_snapshots ENABLE ROW LEVEL SECURITY;
 
 #### เครื่องมือในเกตเวย์
 ข้อมูล: `chat_zone_stats`, `chat_regime_returns`, `chat_range_history`, `chat_zone_events`, `chat_scan_zone`, `chat_stock_profile` (เรียกฟังก์ชันข้อ 2)
-อธิบายหน้าจอ: `explain_card` (ไม่แตะฐานข้อมูล) — การ์ดฝังในโค้ด Worker 8 ใบ: `dashboard_indicators`, `composite_score`, `ranking_table`, `turning_point_tab`, `condiv`, `range14_zone`, `screener`, `snapshot` เขียนจากโค้ด `index_front.html` มีฟิลด์ `verified` (false = ร่างรอเจ้าของระบบตรวจ แชตจะบอกท้ายคำตอบ) และ `unknown` (ส่วนหลังบ้านที่ไม่มีโค้ดให้อ่าน แชตต้องตอบว่าไม่ทราบ) · ฉบับอ่านตรวจ: `explain_cards_review.md` · แก้การ์ด = แก้ใน `worker.js` แล้ว Deploy
+อธิบายหน้าจอ: `explain_card` (ไม่แตะฐานข้อมูล) — การ์ดฝังในโค้ด Worker 8 ใบ: `dashboard_indicators`, `composite_score`, `ranking_table`, `turning_point_tab`, `condiv`, `range14_zone`, `screener`, `snapshot`, `snapshot_presets`, `ml_train_momentum`, `ml_train_value` เขียนจากโค้ด `index_front.html` มีฟิลด์ `verified` (false = ร่างรอเจ้าของระบบตรวจ แชตจะบอกท้ายคำตอบ) และ `unknown` (ส่วนหลังบ้านที่ไม่มีโค้ดให้อ่าน แชตต้องตอบว่าไม่ทราบ) · ฉบับอ่านตรวจ: `explain_cards_review.md` · แก้การ์ด = แก้ใน `worker.js` แล้ว Deploy
 
 ### 4) ชุดคำถามทดสอบหลังเปลี่ยนรุ่นโมเดล/คำสั่ง (ต้องผ่านทั้ง 5)
 1. `ANT เข้าโซนล่างแล้วเป็นอย่างไรบ้าง` → ใส่ n, เตือน n น้อยของ ANT, เทียบเส้นฐาน, โชว์ทั้ง first_entry และ all_days
@@ -1245,7 +1245,7 @@ ALTER TABLE condiv_snapshots ENABLE ROW LEVEL SECURITY;
 **โหมดมือถือ (2026-12-31):** สคริปต์ใน `<head>` เติม `<meta viewport>` เฉพาะเมื่อด้านสั้นของจอ < 600px (iPad/คอมไม่เปลี่ยน) + `@media (max-width:640px)`: แถบแท็บเลื่อนแนวนอน, ตารางทุกตัวเลื่อนซ้าย-ขวาในตัวเอง (`display:block;overflow-x:auto`), ตาราง ML Pick ไม่ตัดบรรทัด · ทดสอบแล้วทุกแท็บไม่ล้นจอที่ 390px (ข้อมูลจำลอง) · แท็บจุดเปลี่ยน/Snapshot ที่มีข้อมูลเยอะยังไม่ได้ตรวจด้วยข้อมูลจริง
 
 ### 6) ค้างอยู่
-- ตรวจการ์ดอธิบาย 8 ใบ (`explain_cards_review.md`) แล้วเปลี่ยน `verified` เป็น true · การ์ด Snapshot ยังไม่ครอบคลุมสูตรกราฟ/แผงวิเคราะห์ภายใน
+- การ์ดอธิบาย: ตรวจแล้ว 11 ใบ (dashboard_indicators, composite_score, ranking_table, turning_point_tab, condiv, screener — 2027-01-01) · รอตรวจ 0 ใบ (เจ้าของระบบยืนยันครบ 11 ใบเมื่อ 2027-01-01; ส่วนที่ยังไม่ได้อ่าน เช่น สูตรกราฟภายใน Snapshot ยังระบุไว้ในช่อง unknown ของการ์ด) · เปลี่ยน `verified` เป็น true ใน `worker.js`
 - (ตัดสินใจไม่ทำ 2026-12-31) `TWELVE_KEY` ยังฝังในหน้าเว็บตามเดิม: ใครเปิดดูซอร์สก็เห็นคีย์ ถ้าเห็นเครดิตหมดผิดปกติให้หมุนคีย์ที่ Twelve Data แล้วค่อยย้ายไปหลัง Worker
 - สำนวน: โมเดลคัดลอกป้าย `[ข้อควรระวัง: …]` มาตรง ๆ และพูดซ้ำเส้นฐาน
 
